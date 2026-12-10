@@ -24,6 +24,30 @@
           "value": "猜想中的上界取决于边长之和。搜索过程只能获取二元反馈，却必须区分由各坐标取值组合而成的所有临界点。该猜想由此考察多维自适应搜索的最坏情形极限。"
         }
       },
+      "review": {
+        "boundary_cases": "At k equal to d the coefficient and exponent are both one. Side length one leaves a singleton coordinate, and a strategy can stop with spare eggs or trials, including at a singleton box.",
+        "correspondence": {
+          "conclusion": "For every admissible input, some deterministic adaptive strategy with the printed budget must return exactly the hidden point for every hidden point.",
+          "correspondence": "Flooring legal real queries preserves the coordinate comparisons, including equality. The tree indices encode exactly the initial egg allowance and the upper bound on trials.",
+          "definitions": "A hidden point uses Fin (N i) with physical coordinates one higher. Queries use Fin (N i + 1), and the break predicate routes a budget-indexed binary tree.",
+          "hypotheses": "The input consists of a positive dimension, at least that many eggs, and positive integral side lengths in every coordinate.",
+          "reviewer": "site-review-lRw-8PnnYgFiZ0yYh6dIYCzqvt2ZoE8jGfLqgubpwwE",
+          "scope": "The fixed challenge is the strategy-existence consequence of Conjecture 1. Failure of existence rules out the particular recursive strategy named by the authors.",
+          "source_statement": "Conjecture 1 on printed page 10 states the worst-case bound under the same recursive strategy for k at least d. Section 5 and Appendix B supply the critical-point rules."
+        },
+        "dependencies": "The target imports Mathlib for real powers, ceilings and finite indexing. Its model and proposition are defined in the frozen Target file. The upstream theorem appears only in the separate solution.",
+        "domains": "Dimension, egg count and side lengths are natural numbers subject to the stated positivity thresholds. The query box includes both endpoints and the physical hidden box excludes zero in each coordinate.",
+        "evidence": {
+          "audit_sha256": "61dc4e2f64692e4604a645564182b936cec6db2b26e300ab755c5c10405bf6ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "750049e4e8d10e850ea5a154d941276a1e89b6d3f1bf028debfab1f6217514f0"
+        },
+        "nonvacuity": "A one-dimensional unit box with one egg is admissible and has a hidden point. The fixed refutation likewise uses an admissible box with four axes, five eggs and side length five on each axis.",
+        "preparer": "site-publication-de612715bd641041df6028a451272c344f84f720",
+        "reviewer": "site-review-lRw-8PnnYgFiZ0yYh6dIYCzqvt2ZoE8jGfLqgubpwwE",
+        "source_sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd",
+        "target_digest": "0bf1e4bce318070ce81d73b712465602defebd5acacdbcac265dce24c27288d0"
+      },
       "source": {
         "authors": [
           "Xiangwen Cao",
@@ -36,7 +60,7 @@
         "revision": "de612715bd641041df6028a451272c344f84f720",
         "sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0bf1e4bce318070ce81d73b712465602defebd5acacdbcac265dce24c27288d0"
     }
   }
