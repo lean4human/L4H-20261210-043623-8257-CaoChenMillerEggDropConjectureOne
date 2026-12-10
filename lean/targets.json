@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043623-8257-CaoChenMillerEggDropConjectureOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 1$, $k\\ge d$, and $N_1,\\ldots,N_d\\ge 1$ be integers. An unknown critical point $x=(x_1,\\ldots,x_d)$ satisfies $x_i\\in\\{1,\\ldots,N_i\\}$ for every $i$. A drop at $a\\in\\prod_{i=1}^d[0,N_i]$ leaves the egg intact exactly when $a_i<x_i$ for every $i$. An intact egg can be reused, and a broken egg is discarded.\n\nConjecture 1 asserts that the paper's recursive search, starting with $k$ eggs, can recover $x$ in at most $B$ drops in the worst case.\n\n$$\nB=\\left\\lceil (k-d+1)\\left(\\sum_{i=1}^d N_i\\right)^{1/(k-d+1)}\\right\\rceil.\n$$\n\nDoes there exist, for every choice of $d,k,N_1,\\ldots,N_d$, a deterministic adaptive strategy starting with $k$ eggs that recovers every possible $x$ using at most $B$ drops? This is the weaker existence assertion formalized here. A disproof also refutes the conjecture for the paper's strategy.",
+          "title": "Cao–Chen–Miller Conjecture 1 on the multidimensional egg-drop bound",
+          "value": "The proposed bound depends on the sum of the side lengths. The search must distinguish a product of coordinate choices using binary outcomes. This makes the conjecture a test of worst-case limits in multidimensional adaptive search."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 1$、$k\\ge d$ 和 $N_1,\\ldots,N_d\\ge 1$ 均为整数。未知临界点为 $x=(x_1,\\ldots,x_d)$，其中每个 $x_i\\in\\{1,\\ldots,N_i\\}$。在 $a\\in\\prod_{i=1}^d[0,N_i]$ 处投放一枚蛋，当且仅当对每个 $i$ 都有 $a_i<x_i$ 时，蛋保持完好。完好的蛋可以重复使用，破损的蛋须丢弃。\n\n原文猜想 1 断言，从 $k$ 枚蛋出发，论文的递归搜索策略在最坏情况下也能用至多 $B$ 次投放确定 $x$。\n\n$$\nB=\\left\\lceil (k-d+1)\\left(\\sum_{i=1}^d N_i\\right)^{1/(k-d+1)}\\right\\rceil.\n$$\n\n对任意这样的 $d,k,N_1,\\ldots,N_d$，是否都存在一种确定性的自适应策略，从 $k$ 枚蛋出发，在至多 $B$ 次投放内准确确定每一个可能的 $x$？Lean 目标采用这一较弱的存在性命题。若否证它，也就否证了原文对特定策略的猜想。",
+          "title": "Cao–Chen–Miller 猜想 1：多维扔鸡蛋问题的投放次数上界",
+          "value": "猜想中的上界取决于边长之和。搜索过程只能获取二元反馈，却必须区分由各坐标取值组合而成的所有临界点。该猜想由此考察多维自适应搜索的最坏情形极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiangwen Cao",
+          "Zongyun Chen",
+          "Steven J. Miller"
+        ],
+        "locator": "arXiv:2511.18330v2, §5, Conjecture 1, printed p. 10 (PDF p. 10). The critical-point rule and real-valued queries appear on p. 8 and in Appendix B, pp. 18–19.",
+        "path": "README.md",
+        "prior_credit": "Cao, Chen, and Miller proposed the general bound in Conjecture 1. The TrureTuring team formalized a counterexample at dimension 4 with 5 eggs and all four side lengths equal to 5. The cited theorem rules out every valid deterministic adaptive strategy at the conjectured budget.",
+        "revision": "de612715bd641041df6028a451272c344f84f720",
+        "sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd"
+      },
+      "state": "preparing",
+      "target_digest": "0bf1e4bce318070ce81d73b712465602defebd5acacdbcac265dce24c27288d0"
+    }
+  }
 }
