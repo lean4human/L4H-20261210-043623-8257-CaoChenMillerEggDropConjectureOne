@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$, $k\\ge d$, and $N_1,\\ldots,N_d\\ge 1$ be integers. An unknown critical point $x=(x_1,\\ldots,x_d)$ satisfies $x_i\\in\\{1,\\ldots,N_i\\}$ for every $i$.",
+      "id": "box-and-admissible-inputs",
+      "lean_fragment": "forall (d k : Nat) (N : Fin d -> Nat),\n    1 <= d -> d <= k -> (forall i, 0 < N i) ->",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A drop at $a\\in\\prod_{i=1}^d[0,N_i]$ leaves the egg intact exactly when $a_i<x_i$ for every $i$.",
+      "id": "queries-and-break-rule",
+      "lean_fragment": "if forall i, (query i).val <= (hidden i).val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Queries may use real coordinates in the box. Since $x_i$ is integral, $a_i<x_i$ holds exactly when $\\lfloor a_i\\rfloor<x_i$, so Lean uses integer queries.",
+      "id": "integer-query-representation",
+      "lean_fragment": "abbrev CaoChenMillerEggDrop.Query {d : Nat} (N : Fin d -> Nat) := forall i, Fin (N i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each drop uses one remaining trial and loses one egg on a break. A strategy may stop as soon as it can identify the point.",
+      "id": "egg-drop-and-stop-budgets",
+      "lean_fragment": "      (broken : CaoChenMillerEggDrop.EggStrategy N eggs drops)\n      (intact : CaoChenMillerEggDrop.EggStrategy N (eggs + 1) drops) :\n      CaoChenMillerEggDrop.EggStrategy N (eggs + 1) (drops + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B=\\left\\lceil (k-d+1)\\left(\\sum_{i=1}^d N_i\\right)^{1/(k-d+1)}\\right\\rceil.",
+      "id": "worst-case-ceiling",
+      "lean_fragment": "  Nat.ceil\n    (((k - d + 1 : Nat) : Real) *\n      Real.rpow (∑ i, (N i : Real))\n        (((k - d + 1 : Nat) : Real)⁻¹))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist, for every choice of $d,k,N_1,\\ldots,N_d$, a deterministic adaptive strategy starting with $k$ eggs that recovers every possible $x$ using at most $B$ drops? This is the weaker existence assertion formalized here. A disproof also refutes the conjecture for the paper's strategy.",
+      "id": "strategy-existence-and-uniform-recovery",
+      "lean_fragment": "      exists strategy : CaoChenMillerEggDrop.EggStrategy N k (CaoChenMillerEggDrop.paperBound d k N),\n        CaoChenMillerEggDrop.Correct strategy",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de612715bd641041df6028a451272c344f84f720",
+  "reading": {
+    "en": {
+      "contribution": "The target records whether the printed ceiling is achievable by a deterministic adaptive strategy for every admissible box. A strategy for the paper’s recursive method would witness this existence assertion, so a refutation also settles the named-strategy conjecture.",
+      "credit": "Xiangwen Cao, Zongyun Chen, and Steven J. Miller posed Conjecture 1 in arXiv:2511.18330v2. The fixed TrureTuring declaration supplies the later formal refutation of strategy existence.",
+      "motivation": "The conjectured worst-case budget depends on the sum of the side lengths, while a deterministic search has to distinguish every point in the product of the coordinate ranges using binary outcomes.",
+      "statement": "Let $d\\ge 1$, $k\\ge d$, and $N_1,\\ldots,N_d\\ge 1$ be integers. An unknown critical point $x=(x_1,\\ldots,x_d)$ satisfies $x_i\\in\\{1,\\ldots,N_i\\}$ for every $i$. A drop at $a\\in\\prod_{i=1}^d[0,N_i]$ leaves the egg intact exactly when $a_i<x_i$ for every $i$. An intact egg can be reused, and a broken egg is discarded.\n\nConjecture 1 asserts that the paper's recursive search, starting with $k$ eggs, can recover $x$ in at most $B$ drops in the worst case.\n\n$$\nB=\\left\\lceil (k-d+1)\\left(\\sum_{i=1}^d N_i\\right)^{1/(k-d+1)}\\right\\rceil.\n$$\n\nDoes there exist, for every choice of $d,k,N_1,\\ldots,N_d$, a deterministic adaptive strategy starting with $k$ eggs that recovers every possible $x$ using at most $B$ drops? This is the weaker existence assertion formalized here. A disproof also refutes the conjecture for the paper's strategy.",
+      "title": "Cao–Chen–Miller Conjecture 1 on the multidimensional egg-drop bound"
+    },
+    "zh": {
+      "contribution": "Lean 目标询问在每个满足假设的盒内，能否用一种确定性自适应策略达到原论文上界。论文的递归策略如能达到该上界，就能见证该存在性命题，因此否证存在性也否证原猜想。",
+      "credit": "猜想 1 由 Xiangwen Cao、Zongyun Chen 与 Steven J. Miller 在 arXiv:2511.18330v2 中提出。策略存在性的形式化否证来自所引固定版本的 TrureTuring 声明。",
+      "motivation": "原文上界由边长之和决定，搜索策略却需要用二元反馈区分坐标取值的所有组合。这一猜想考察最坏情况下的投放次数。",
+      "statement": "设 $d\\ge 1$、$k\\ge d$ 和 $N_1,\\ldots,N_d\\ge 1$ 均为整数。未知临界点为 $x=(x_1,\\ldots,x_d)$，其中每个 $x_i\\in\\{1,\\ldots,N_i\\}$。在 $a\\in\\prod_{i=1}^d[0,N_i]$ 处投放一枚蛋，当且仅当对每个 $i$ 都有 $a_i<x_i$ 时，蛋保持完好。完好的蛋可以重复使用，破损的蛋须丢弃。\n\n原文猜想 1 断言，从 $k$ 枚蛋出发，论文的递归搜索策略在最坏情况下也能用至多 $B$ 次投放确定 $x$。\n\n$$\nB=\\left\\lceil (k-d+1)\\left(\\sum_{i=1}^d N_i\\right)^{1/(k-d+1)}\\right\\rceil.\n$$\n\n对任意这样的 $d,k,N_1,\\ldots,N_d$，是否都存在一种确定性的自适应策略，从 $k$ 枚蛋出发，在至多 $B$ 次投放内准确确定每一个可能的 $x$？Lean 目标采用这一较弱的存在性命题。若否证它，也就否证了原文对特定策略的猜想。",
+      "title": "Cao–Chen–Miller 猜想 1：多维扔鸡蛋问题的投放次数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043623-8257-CaoChenMillerEggDropConjectureOne",
+  "review_scope": {
+    "boundary_cases": "At k equal to d the coefficient and exponent are both one. Side length one leaves a singleton coordinate, and a strategy can stop with spare eggs or trials, including at a singleton box.",
+    "correspondence": {
+      "conclusion": "For every admissible input, some deterministic adaptive strategy with the printed budget must return exactly the hidden point for every hidden point.",
+      "correspondence": "Flooring legal real queries preserves the coordinate comparisons, including equality. The tree indices encode exactly the initial egg allowance and the upper bound on trials.",
+      "definitions": "A hidden point uses Fin (N i) with physical coordinates one higher. Queries use Fin (N i + 1), and the break predicate routes a budget-indexed binary tree.",
+      "hypotheses": "The input consists of a positive dimension, at least that many eggs, and positive integral side lengths in every coordinate.",
+      "reviewer": "site-review-lRw-8PnnYgFiZ0yYh6dIYCzqvt2ZoE8jGfLqgubpwwE",
+      "scope": "The fixed challenge is the strategy-existence consequence of Conjecture 1. Failure of existence rules out the particular recursive strategy named by the authors.",
+      "source_statement": "Conjecture 1 on printed page 10 states the worst-case bound under the same recursive strategy for k at least d. Section 5 and Appendix B supply the critical-point rules."
+    },
+    "dependencies": "The target imports Mathlib for real powers, ceilings and finite indexing. Its model and proposition are defined in the frozen Target file. The upstream theorem appears only in the separate solution.",
+    "domains": "Dimension, egg count and side lengths are natural numbers subject to the stated positivity thresholds. The query box includes both endpoints and the physical hidden box excludes zero in each coordinate.",
+    "nonvacuity": "A one-dimensional unit box with one egg is admissible and has a hidden point. The fixed refutation likewise uses an admissible box with four axes, five eggs and side length five on each axis.",
+    "preparer": "site-publication-de612715bd641041df6028a451272c344f84f720",
+    "reviewer": "site-review-lRw-8PnnYgFiZ0yYh6dIYCzqvt2ZoE8jGfLqgubpwwE",
+    "source_sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd",
+    "target_digest": "0bf1e4bce318070ce81d73b712465602defebd5acacdbcac265dce24c27288d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiangwen Cao",
+      "Zongyun Chen",
+      "Steven J. Miller"
+    ],
+    "locator": "arXiv:2511.18330v2, §5, Conjecture 1, printed p. 10 (PDF p. 10). The critical-point rule and real-valued queries appear on p. 8 and in Appendix B, pp. 18–19.",
+    "path": "README.md",
+    "prior_credit": "Cao, Chen, and Miller proposed the general bound in Conjecture 1. The TrureTuring team formalized a counterexample at dimension 4 with 5 eggs and all four side lengths equal to 5. The cited theorem rules out every valid deterministic adaptive strategy at the conjectured budget.",
+    "revision": "de612715bd641041df6028a451272c344f84f720",
+    "sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd"
+  },
+  "source_digest": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd",
+  "sources": {
+    "README.md": {
+      "sha256": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen scoped BigOperators\n\n/-- Hidden coordinates use zero-based indices, so the physical coordinate is one more. -/\nabbrev CaoChenMillerEggDrop.Point {d : Nat} (N : Fin d -> Nat) := forall i, Fin (N i)\n\n/-- Each query coordinate ranges from zero through the corresponding side length. -/\nabbrev CaoChenMillerEggDrop.Query {d : Nat} (N : Fin d -> Nat) := forall i, Fin (N i + 1)\n\n/-- The outcome is one for intact and zero for broken. -/\nnoncomputable def CaoChenMillerEggDrop.dropOutcome {d : Nat} {N : Fin d -> Nat}\n    (query : CaoChenMillerEggDrop.Query N) (hidden : CaoChenMillerEggDrop.Point N) : Fin 2 :=\n  if forall i, (query i).val <= (hidden i).val then 1 else 0\n\n/-- A strategy uses the available eggs and at most the specified number of drops. -/\ninductive CaoChenMillerEggDrop.EggStrategy {d : Nat} (N : Fin d -> Nat) : Nat -> Nat -> Type\n  | stop {eggs drops : Nat} (guess : CaoChenMillerEggDrop.Point N) : CaoChenMillerEggDrop.EggStrategy N eggs drops\n  | drop {eggs drops : Nat} (query : CaoChenMillerEggDrop.Query N)\n      (broken : CaoChenMillerEggDrop.EggStrategy N eggs drops)\n      (intact : CaoChenMillerEggDrop.EggStrategy N (eggs + 1) drops) :\n      CaoChenMillerEggDrop.EggStrategy N (eggs + 1) (drops + 1)\n\n/-- Follow the observed outcomes to the strategy's final guess. -/\nnoncomputable def CaoChenMillerEggDrop.prediction {d : Nat} {N : Fin d -> Nat} :\n    {eggs drops : Nat} -> CaoChenMillerEggDrop.EggStrategy N eggs drops ->\n      CaoChenMillerEggDrop.Point N -> CaoChenMillerEggDrop.Point N\n  | _, _, .stop guess, _ => guess\n  | _, _, .drop query broken intact, hidden =>\n      if CaoChenMillerEggDrop.dropOutcome query hidden = 0 then\n        CaoChenMillerEggDrop.prediction broken hidden\n      else\n        CaoChenMillerEggDrop.prediction intact hidden\n\n/-- Every possible hidden point must be recovered exactly. -/\ndef CaoChenMillerEggDrop.Correct {d : Nat} {N : Fin d -> Nat} {eggs drops : Nat}\n    (strategy : CaoChenMillerEggDrop.EggStrategy N eggs drops) : Prop :=\n  forall hidden, CaoChenMillerEggDrop.prediction strategy hidden = hidden\n\n/-- The budget from Conjecture 1, using a real power and a natural ceiling. -/\nnoncomputable def CaoChenMillerEggDrop.paperBound (d k : Nat) (N : Fin d -> Nat) : Nat :=\n  Nat.ceil\n    (((k - d + 1 : Nat) : Real) *\n      Real.rpow (∑ i, (N i : Real))\n        (((k - d + 1 : Nat) : Real)⁻¹))\n\n/-- The existence assertion implied by the paper's recursive strategy conjecture. -/\ndef wishpool_target_prop : Prop :=\n  forall (d k : Nat) (N : Fin d -> Nat),\n    1 <= d -> d <= k -> (forall i, 0 < N i) ->\n      exists strategy : CaoChenMillerEggDrop.EggStrategy N k (CaoChenMillerEggDrop.paperBound d k N),\n        CaoChenMillerEggDrop.Correct strategy\n",
+    "state": "preparing",
+    "target_digest": "0bf1e4bce318070ce81d73b712465602defebd5acacdbcac265dce24c27288d0"
+  },
+  "target_id": "proposition"
+}

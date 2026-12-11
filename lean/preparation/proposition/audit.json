@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one, k equal to d and unit side lengths are all included. Reordering axes just relabels the same search problem.",
+      "clause": "box-and-admissible-inputs",
+      "conclusion": "The existence assertion therefore ranges over every admissible integer box with its given initial egg count.",
+      "definitions": "Fin d indexes the axes and Fin (N i) represents each physical coordinate by subtracting one from it.",
+      "dependencies": "The target’s Point abbreviation and the positivity conditions in wishpool_target_prop provide the coordinate domain.",
+      "hypotheses": "The three implications require positive dimension, at least one egg per dimension and positive integral side lengths.",
+      "nonvacuity": "For example, dimension one with one egg and side length one satisfies all three input hypotheses and has a physical hidden point.",
+      "quantifiers": "The universal input quantifiers range over dimension, initial egg count and the entire family of side lengths.",
+      "scope_and_credit": "Section 5 on page 8 and Appendix B specify the integer critical coordinates. The general quantification and egg threshold come from the authors’ Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A query at zero on every axis survives for every allowed hidden point. Equality with any physical threshold causes a break.",
+      "clause": "queries-and-break-rule",
+      "conclusion": "Every comparison must pass for output one, which denotes intact. Any failing comparison yields zero, which denotes broken.",
+      "definitions": "The natural query coordinate stores the physical value, and the hidden index stores the physical threshold minus one.",
+      "dependencies": "The Query carrier and Point encoding determine the inputs of dropOutcome, which supplies the branch condition for prediction.",
+      "hypotheses": "A physical hidden coordinate lies from one through the side length, and a query coordinate may reach either endpoint of the box.",
+      "nonvacuity": "Even for a unit box, the origin survives and a query at the upper endpoint of an axis breaks the egg.",
+      "quantifiers": "For each query and hidden point, survival requires the comparison to hold on every axis simultaneously.",
+      "scope_and_credit": "This is the authors’ point model stated on pages 8 and 18. The lattice classification by an unknown line in Section 7 uses a different outcome rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer query, including a query at the exact threshold or at either endpoint, is unchanged under flooring.",
+      "clause": "integer-query-representation",
+      "conclusion": "The resulting integer query has the same one-bit outcome for every hidden point, so a strategy can replace each real query by its coordinatewise floor.",
+      "definitions": "Fin (N i + 1) represents all physical query integers between zero and the side length, inclusive.",
+      "dependencies": "The argument combines the integrality of hidden coordinates with the strict comparison and the integer query endpoints.",
+      "hypotheses": "The equivalence uses that the hidden coordinate is an integer and that the original query is in the box.",
+      "nonvacuity": "For threshold two, the real query coordinate one and a half has the same intact comparison as its floor one.",
+      "quantifiers": "Each real query coordinate can be floored for every hidden point in the same box without changing its outcome.",
+      "scope_and_credit": "The allowance of real coordinates is from the paper. Flooring is the encoding argument used by the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero trials or zero eggs, only stopping is available. The stop constructor also allows early termination within a positive trial index.",
+      "clause": "egg-drop-and-stop-budgets",
+      "conclusion": "The broken successor loses the current egg and the intact successor retains it. Both successors have one fewer trial.",
+      "definitions": "EggStrategy tracks eggs and remaining trials separately. Its stop constructor accepts any remaining values of both indices.",
+      "dependencies": "Prediction follows the broken branch on outcome zero and the intact branch on outcome one, returning the guess at the leaf.",
+      "hypotheses": "An internal node is possible only when at least one egg and one trial remain before the drop.",
+      "nonvacuity": "An admissible unit box permits an exact stop with all trials unused, so the budget does not require unnecessary drops.",
+      "quantifiers": "Every internal strategy node consumes one trial, and the two successor indices reflect its own broken and intact outcomes.",
+      "scope_and_credit": "The egg reuse and discard conventions come from the paper. The indexed tree enforces these conventions for any deterministic adaptive strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to d the coefficient is one, the reciprocal is one and the bound is the sum of side lengths.",
+      "clause": "worst-case-ceiling",
+      "conclusion": "The natural ceiling envelops the whole product and sets the maximum allowed number of trials in the target strategy.",
+      "definitions": "The coefficient is the real cast of k minus d plus one, and Real.rpow raises the sum of all sides to its reciprocal.",
+      "dependencies": "The sum over Fin d enumerates all the sides, and the Mathlib real power and natural ceiling preserve the printed operations.",
+      "hypotheses": "The requirement k at least d ensures that natural subtraction agrees with integer subtraction and the coefficient is positive.",
+      "nonvacuity": "The dimension-one unit box with one egg gives budget one, so the formula is defined at the minimum admissible inputs.",
+      "quantifiers": "For each admissible tuple the ceiling defines one budget shared by all hidden points of that box.",
+      "scope_and_credit": "The coefficient, sum, exponent and outer ceiling come directly from the displayed inequality of Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strategy may stop before spending all trials. Correctness still requires the terminal guess to recover even boundary hidden points.",
+      "clause": "strategy-existence-and-uniform-recovery",
+      "conclusion": "The target asks for a witness to exact worst-case recovery within the printed bound. Its negation rules out existence at some admissible input.",
+      "definitions": "Correct universally equates the leaf prediction with the hidden point. The tree can choose its next query from the prior outcomes.",
+      "dependencies": "EggStrategy encodes allowed actions, paperBound sets the trial index, and Correct checks every prediction on that same strategy.",
+      "hypotheses": "The point model, the input thresholds and the fixed egg and trial budget apply to the strategy before it encounters the hidden point.",
+      "nonvacuity": "The up-front admissible data and every legal hidden point are present in the fixed four-dimensional instance, so the required strategy is a substantive obligation.",
+      "quantifiers": "For each admissible box and egg count there must be a single strategy that works for every possible hidden point.",
+      "scope_and_credit": "Cao, Chen, and Miller proposed the assertion for their recursive method. The frozen existence consequence is refuted by the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "750049e4e8d10e850ea5a154d941276a1e89b6d3f1bf028debfab1f6217514f0",
+  "repository": "lean4human/L4H-20261210-043623-8257-CaoChenMillerEggDropConjectureOne",
+  "reviewer_operation": "site-review-lRw-8PnnYgFiZ0yYh6dIYCzqvt2ZoE8jGfLqgubpwwE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures the critical-point model from Section 5 and Appendix B, the admissible dimensions, egg counts and side lengths, and every factor, index and exponent of the ceiling in Conjecture 1. The Lean challenge explicitly records the existence consequence of the authors’ same-strategy claim. The fixed bound is checked against a strategy chosen for the box and required to recover every hidden point. The separate critical-line and average-case questions in Section 7 concern different conclusions.",
+  "source_digest": "bdf5122a053b18f1746189b20464c0250114cf7f49031f6902c979de5b5047cd",
+  "target_id": "proposition"
+}
